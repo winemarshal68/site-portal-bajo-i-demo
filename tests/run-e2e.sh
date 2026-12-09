@@ -9,7 +9,7 @@ docker run --rm -v "$ROOT:/site:ro" -v "$CACHE:/w" mcr.microsoft.com/playwright:
   set -e
   cd /w; [ -d node_modules/playwright ] || npm i -s playwright@1.57.0 >/dev/null 2>&1
   rm -rf /w/t; cp -r /site/tests /w/t
-  (cd /site && python3 -m http.server 8080 >/dev/null 2>&1 &)
+  (python3 /site/tests/tools/serve.py /site >/dev/null 2>&1 &)
   for i in 1 2 3 4 5 6 7 8 9 10; do curl -sf http://localhost:8080/ >/dev/null && break; sleep 0.3; done
   rc=0; for f in "$@"; do echo "== $f"; node "/w/t/${f#tests/}" || rc=1; done; exit $rc
 ' _ "$@"

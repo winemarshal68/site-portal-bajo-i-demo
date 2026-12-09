@@ -307,6 +307,19 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
   .carta{grid-template-columns:1fr;box-shadow:5px 5px 0 var(--enamel)}
   .shelf{grid-template-columns:repeat(8,minmax(108px,1fr))}
 }
+
+/* Photo-born clips (each made from one real photo; the still stays underneath) */
+.door .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease-out);pointer-events:none}
+.door.playing .clip{opacity:1}
+.ch figure{position:relative}
+.ch .scrub{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){.js .ch .scrub{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--k,1))}}
+.sound{align-self:flex-end;display:inline-flex;align-items:center;gap:8px;font:700 .72rem/1 var(--plate);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);background:none;border:0;padding:6px 2px;cursor:pointer}
+.sound .sw{width:26px;height:14px;border-radius:999px;background:#8f949d;box-shadow:inset 0 1px 2px rgba(0,0,0,.4);position:relative;transition:background .2s}
+.sound .sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#eef0f3;transition:transform .2s var(--ease-out)}
+.sound[aria-pressed="true"] .sw{background:var(--pilot)}
+.sound[aria-pressed="true"] .sw::after{transform:translateX(12px)}
+.sound:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -345,12 +358,14 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
       <img class="room" src="assets/img/sala.webp" alt="La sala de Portal Bajo i: mesas con mantel blanco, botellas en la repisa y un pequeño robot sobre una mesa." width="1800" height="1048" fetchpriority="high">
       <div class="leaf l" aria-hidden="true"></div>
       <div class="leaf r" aria-hidden="true"></div>
+      <video class="clip" data-clip="door" data-src="assets/video/door" poster="assets/video/door-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="caption" id="historia-texto">
         <p>De pequeño, Ismael bajaba a comer sin saber qué habría en la mesa. Aquí sigue pasando.</p>
         <a href="#casa">De la puerta a la mesa →</a>
       </div>
     </div>
     <div class="side">
+    <button class="sound" id="sonido" type="button" aria-pressed="false">Sonido <span class="sw" aria-hidden="true"></span></button>
     <div class="grille-row">
       <div class="grille" aria-hidden="true"><div class="dots" id="dots"></div></div>
       <div class="screen" id="screen" aria-live="polite">
@@ -435,7 +450,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
           <p class="note">Ejemplos de pases · fecha por confirmar</p></div>
       </article>
       <article class="ch" data-i="2">
-        <figure><img src="assets/img/sala.webp" alt="La sala del Portal, con un robot de la casa sobre una mesa" width="1800" height="1049" loading="lazy"></figure>
+        <figure><img src="assets/img/sala.webp" alt="La sala del Portal, con un robot de la casa sobre una mesa" width="1800" height="1049" loading="lazy"><video class="scrub" data-clip="table" data-src="assets/video/table" poster="assets/video/table-poster.webp" muted playsinline preload="none" aria-hidden="true"></video></figure>
         <div class="txt"><p class="k">3 · La mesa</p><h3>Te sientas sin saber qué llegará.</h3><p>Como Ismael de pequeño. En las mesas te esperan los robots de la casa.</p>
           <a class="pill solid" href="#reservar"><span class="lamp" aria-hidden="true"></span>Reservar mesa</a></div>
       </article>
@@ -575,16 +590,50 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
     ['Desde arriba', 'Sorpresa.'],
   ];
   let timers = [], speaking = false;
+  // H.264 where supported (Safari, Chrome), VP9 WebM otherwise.
+  window.PBI = Object.assign(window.PBI || {}, { clipSrc: v => v.dataset.src + (v.canPlayType('video/mp4; codecs="avc1.42E01E"') ? '.mp4' : '.webm') });
+  const saveData = navigator.connection?.saveData === true;
+  const clip = door.querySelector('video[data-clip="door"]');
+  // playClip: plays a photo-born clip; resolves at once (still stays) on reduced motion, Save-Data or any error.
+  const playClip = v => new Promise(res => {
+    if (!v || reduce || saveData) return res();
+    if (!v.src) v.src = window.PBI.clipSrc(v);
+    v.addEventListener('error', () => { door.classList.remove('playing'); res(); }, { once: true });
+    v.addEventListener('ended', res, { once: true });
+    v.currentTime = 0; door.classList.add('playing');
+    v.play().catch(() => { door.classList.remove('playing'); res(); });
+  });
+  // Opt-in sound: nothing is created until the visitor turns it on.
+  const soundBtn = document.getElementById('sonido');
+  let actx = null;
+  soundBtn.addEventListener('click', () => {
+    const on = soundBtn.getAttribute('aria-pressed') !== 'true';
+    soundBtn.setAttribute('aria-pressed', String(on));
+    if (on && !actx) actx = new AudioContext();
+  });
+  const tone = (kind) => {
+    if (!actx || soundBtn.getAttribute('aria-pressed') !== 'true') return;
+    const t = actx.currentTime, g = actx.createGain(); g.connect(actx.destination);
+    if (kind === 'buzz') {
+      const o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 118; o.connect(g);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02); g.gain.setValueAtTime(.07, t + .55); g.gain.linearRampToValueAtTime(0, t + .6);
+      o.start(t); o.stop(t + .62);
+    } else {
+      const b = actx.createBuffer(1, actx.sampleRate * .05, actx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+      const n = actx.createBufferSource(); n.buffer = b; n.connect(g); g.gain.value = .35; n.start(t);
+    }
+  };
   const say = ([who, line]) => { screen.innerHTML = `<span class="who">${who}</span><span class="line">«${line}»</span>`; };
   const reset = () => {
     timers.forEach(clearTimeout); timers = [];
-    speaking = false; portero.classList.remove('speaking'); door.classList.remove('open');
+    speaking = false; portero.classList.remove('speaking'); door.classList.remove('open', 'playing'); if (clip && !clip.paused) clip.pause();
     btn.setAttribute('aria-pressed', 'false');
     btn.querySelector('.name').textContent = 'Toca el timbre';
     screen.innerHTML = '<span class="who">Portero · Bajo i</span><span class="line">Pulsa el timbre del bajo.</span>';
   };
-  const openDoor = () => { speaking = false; portero.classList.remove('speaking'); btn.setAttribute('aria-pressed','true'); btn.querySelector('.name').textContent = 'Volver a llamar'; say(script[4]); door.classList.add('open'); };
-  window.PBI = Object.assign(window.PBI || {}, { openDoor });
+  const openDoor = () => { door.classList.remove('playing'); tone('click'); speaking = false; portero.classList.remove('speaking'); btn.setAttribute('aria-pressed','true'); btn.querySelector('.name').textContent = 'Volver a llamar'; say(script[4]); door.classList.add('open'); };
+  window.PBI = Object.assign(window.PBI || {}, { openDoor, playClip });
   reset();
   btn.addEventListener('click', () => {
     if (speaking) return;
@@ -592,7 +641,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
     btn.setAttribute('aria-pressed', 'true');
     btn.querySelector('.name').textContent = 'Volver a llamar';
     if (reduce) return openDoor();
-    speaking = true; portero.classList.add('speaking');
+    speaking = true; portero.classList.add('speaking'); tone('buzz'); playClip(clip);
     script.forEach((s, n) => timers.push(setTimeout(() => say(s), 350 + n * 1150)));
     timers.push(setTimeout(openDoor, 350 + script.length * 1150));
   });
@@ -617,6 +666,9 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
   const track = document.querySelector('#casa .casa-track');
   if (!track) return;
   const chs = [...track.querySelectorAll('.ch')], rail = [...track.querySelectorAll('.casa-rail li')];
+  const scrub = track.querySelector('video[data-clip="table"]');
+  scrub?.addEventListener('loadedmetadata', () => ask());
+  scrub?.addEventListener('error', () => scrub.remove());
   const bounds = [[0, .28], [.28, .56], [.56, 1]];
   const mq = matchMedia('(min-width:861px) and (prefers-reduced-motion:no-preference)');
   const clamp = v => Math.max(0, Math.min(1, v));
@@ -634,6 +686,11 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
       c.style.setProperty('--k', (1.1 - 0.1 * clamp((p - a) / (b - a))).toFixed(4));
       c.classList.toggle('on', t > .5); rail[i]?.classList.toggle('on', t > .5);
     });
+    // Scrub the table clip with scroll: arriving at the table is the peak.
+    if (scrub && navigator.connection?.saveData !== true) {
+      if (p > .45 && !scrub.src) { scrub.preload = 'auto'; scrub.src = window.PBI.clipSrc(scrub); }
+      if (scrub.duration) scrub.currentTime = clamp((p - .56) / .44) * (scrub.duration - .05);
+    }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); mq.addEventListener('change', ask); frame();
