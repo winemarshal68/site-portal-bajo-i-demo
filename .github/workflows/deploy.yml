@@ -8,7 +8,8 @@ env:
   # ONE CARTA, EVERY SURFACE (Marshal, 2026-12-01). For a restaurant/venue site, put the venue's TablaVista
   # slug here (= Restaurant.slug, the api-menu slug). The deploy then goes RED unless the live carta answers.
   # Leave it empty ONLY for a project that is not a venue site: the check is skipped with a notice.
-  TABLAVISTA_SLUG: ""
+  # Portal Bajo i has no published carta yet: the wine crate shows La Higuera's as labelled sample data (2026-12-09).
+  TABLAVISTA_SLUG: "la-higuera-demo"
 
 jobs:
   deploy:

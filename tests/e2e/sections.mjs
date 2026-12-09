@@ -6,7 +6,7 @@ await check('every in-page link points at an element that exists', () => withPag
   const missing = await page.$$eval('a[href^="#"]', as => as.map(a => a.getAttribute('href'))
     .filter(h => h.length > 1 && !h.startsWith('#reservar') && !document.getElementById(h.slice(1))));
   assert.deepEqual(missing, []);
-  for (const id of ['experiencia', 'barra', 'vinos', 'casa', 'tienda', 'visitanos'])
+  for (const id of ['cara-a', 'vinos', 'casa', 'tienda', 'visitanos'])
     assert.ok(await page.$('section#' + id), 'section #' + id);
 }));
 
@@ -27,7 +27,7 @@ await check('shop shows all eight robots at 60 €, the mug and sweatshirts at 2
 }));
 
 await check('Vente X 20 opens the walk with the bar preselected', () => withPage({ viewport: DESKTOP }, async page => {
-  await page.goto(BASE + '/'); await page.click('#barra a[href="#reservar"]');
+  await page.goto(BASE + '/'); await page.click('#cara-a a[data-exp="barra"]');
   await page.waitForSelector('.reservar[data-ready="portal"]');
   assert.equal(await page.isChecked('input[name="experiencia"][value="barra"]'), true);
 }));

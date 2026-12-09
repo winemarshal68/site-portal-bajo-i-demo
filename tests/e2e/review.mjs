@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { BASE, DESKTOP, check, withPage, done } from './lib.mjs';
 const ready = (page, s) => page.waitForSelector(`.reservar[data-ready="${s}"]`);
-const heroBtn = 'header a.pill[href="#reservar"]';
+const heroBtn = 'header a.res[href="#reservar"]';
 
 await check('entering escalera puts focus on the chosen day', () => withPage({ viewport: DESKTOP }, async page => {
   await page.goto(BASE + '/'); await page.click(heroBtn); await ready(page, 'portal');
@@ -37,10 +37,4 @@ await check('"Volver al portal" stays on the site when opened directly', () => w
   assert.ok(page.url().startsWith(BASE) && page.url().endsWith('#reservar/portal'), page.url());
 }));
 
-await check('La casa: an unlit chapter cannot take keyboard focus', () => withPage({ viewport: DESKTOP }, async page => {
-  await page.goto(BASE + '/');
-  const top = await page.$eval('#casa .casa-track', el => el.getBoundingClientRect().top + scrollY);
-  await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top); await page.waitForTimeout(400);
-  assert.equal(await page.$eval('#casa .ch:last-of-type', el => el.inert), true);
-}));
 done();

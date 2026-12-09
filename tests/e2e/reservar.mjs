@@ -3,7 +3,7 @@ import { BASE, DESKTOP, PHONE, check, withPage, done } from './lib.mjs';
 
 async function walk(page, { note = 'sésamo' } = {}) {
   await page.goto(BASE + '/'); await page.waitForLoadState('networkidle');
-  await page.click('.hero a.pill.solid[href="#reservar"]');
+  await page.click('header a.res[href="#reservar"]');
   await page.waitForSelector('.reservar[data-ready="portal"]');
   await page.check('input[name="experiencia"][value="mercado"]', { force: true });
   await page.check('input[name="personas"][value="2"]', { force: true });
@@ -57,11 +57,11 @@ await check('a full slot is shown but disabled', () => withPage({ viewport: DESK
 }));
 
 await check('Escape closes the walk and focus returns to the opener', () => withPage({ viewport: DESKTOP }, async page => {
-  await page.goto(BASE + '/'); await page.focus('.hero a.pill.solid'); await page.keyboard.press('Enter');
+  await page.goto(BASE + '/'); await page.focus('header a.res'); await page.keyboard.press('Enter');
   await page.waitForSelector('.reservar[data-ready="portal"]');
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains('res-open')), false);
-  assert.equal(await page.evaluate(() => document.activeElement?.matches('.hero a.pill.solid')), true);
+  assert.equal(await page.evaluate(() => document.activeElement?.matches('header a.res')), true);
 }));
 
 await check('every stage shows the demo call link and the progress rail', () => withPage({ viewport: PHONE }, async page => {
