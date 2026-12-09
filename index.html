@@ -112,18 +112,18 @@ html:not(.js) .flip,html:not(.js) .play{display:none}
 .cover .w{position:absolute;left:14px;top:40px;font-size:27px;line-height:.9;letter-spacing:-.02em}
 .cover .v{position:absolute;left:14px;top:76px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
 .cover .b{position:absolute;left:16px;top:14px;font-size:14px}
-.back{max-width:1200px;margin:56px auto 0;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
-.back[hidden]{display:none}
-.back .mini{width:100%;aspect-ratio:1;position:relative}
-.back h3{font-weight:400;font-size:28px}
-.back h3 small{font-size:13px;color:var(--soft);margin-left:10px}
-.back ol{list-style:none;margin-top:14px;border-top:1px solid var(--ink);columns:2;column-gap:40px}
-.back li{break-inside:avoid;display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.back .n{color:var(--soft);font-size:12px;padding-top:2px}
-.back .nm{font-size:15px}
-.back .meta{display:block;font-size:12px;color:var(--soft)}
-.back .pr{font-variant-numeric:tabular-nums;text-align:right;font-size:15px;white-space:nowrap}
-.back .pr small{display:block;font-size:12px;color:var(--soft)}
+#back{max-width:1200px;margin:56px auto 0;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+#back[hidden]{display:none}
+#back .mini{width:100%;aspect-ratio:1;position:relative}
+#back h3{font-weight:400;font-size:28px}
+#back h3 small{font-size:13px;color:var(--soft);margin-left:10px}
+#back ol{list-style:none;margin-top:14px;border-top:1px solid var(--ink);columns:2;column-gap:40px}
+#back li{break-inside:avoid;display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+#back .n{color:var(--soft);font-size:12px;padding-top:2px}
+#back .nm{font-size:15px}
+#back .meta{display:block;font-size:12px;color:var(--soft)}
+#back .pr{font-variant-numeric:tabular-nums;text-align:right;font-size:15px;white-space:nowrap}
+#back .pr small{display:block;font-size:12px;color:var(--soft)}
 .vu{display:flex;flex-wrap:wrap;gap:10px;margin-top:5px;font-size:11px;color:var(--soft);letter-spacing:.06em}
 .vu span{display:inline-flex;gap:2px;align-items:center}
 .vu i{width:4px;height:8px;background:var(--rule)}
@@ -253,6 +253,20 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
 .exp b{font-size:1.15rem}
 .rail li,.chips label>span,.exp span,.field input,.field textarea,.res-photo,.close{border-radius:2px!important}
 .placecard{border-radius:1px}
+.reservar .acts{align-items:center}
+.reservar .acts .pill{height:48px;min-height:0;padding:0 22px;line-height:1}
+.ticket{margin-top:auto;max-width:440px;background:var(--cloth);color:var(--ink);padding:18px 20px 16px;border-radius:1px;box-shadow:0 20px 34px -22px rgba(0,0,0,.8);
+ background-image:radial-gradient(circle at 0 50%,#1b1a18 7px,transparent 7.5px),radial-gradient(circle at 100% 50%,#1b1a18 7px,transparent 7.5px)}
+.tk-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.tk-h span{letter-spacing:.08em;color:var(--soft);font-size:11px}
+.ticket dl{margin:0}
+.ticket dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed #b9b3a7;font-size:15px}
+.ticket dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.ticket dd{margin:0;font-variant-numeric:tabular-nums}
+.ticket .tot{border-bottom:0}
+.ticket .tot dd{font-size:17px}
+.tk-foot{margin-top:10px;font-size:12px;line-height:1.45;color:var(--soft)}
+.reservar[data-stage="mesa"] .ticket{display:none}
 
 @media (max-width:1100px){.top-nav .opt{display:none}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){
@@ -276,9 +290,9 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
  .lp{position:relative;left:auto;flex:0 0 62vw;height:62vw;transform:none;scroll-snap-align:center}
  .lp:hover,.lp:focus-visible,.lp[aria-expanded=true]{--lift:0}
  .lp[aria-expanded=true] .cover{outline:2px solid var(--ink);outline-offset:4px}
- .back{grid-template-columns:1fr;margin:24px 18px 0;gap:16px}
- .back .mini{display:none}
- .back ol{columns:1}
+ #back{grid-template-columns:1fr;margin:24px 18px 0;gap:16px}
+ #back .mini{display:none}
+ #back ol{columns:1}
  .vinos .src{padding:0 18px}
  .casa-in{grid-template-columns:1fr;gap:34px}
  .credits{position:static}
@@ -484,6 +498,17 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
         </div>
         <div class="acts"><a class="pill solid" href="vinos/">Ver los vinos</a><a class="pill line home" href="#">Volver al inicio</a></div>
       </div>
+      <aside class="ticket" id="ticket" aria-label="Tu reserva">
+        <p class="tk-h">Tu reserva <span>comanda de demo</span></p>
+        <dl>
+          <div><dt>Menú</dt><dd id="tk-exp">Menú de mercado · sala</dd></div>
+          <div><dt>Mesa</dt><dd id="tk-pers">2 personas</dd></div>
+          <div><dt>Día</dt><dd id="tk-dia">se elige en la escalera</dd></div>
+          <div><dt>Hora</dt><dd id="tk-hora">—</dd></div>
+          <div class="tot"><dt>Orientativo</dt><dd id="tk-tot">96 € (2 × 48 €)</dd></div>
+        </dl>
+        <p class="tk-foot">C. Azorín 8 · Ronda, Granada. Sala revisa tus alergias con cocina antes de que llegues. Precios de demo, bebida aparte.</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -495,5 +520,6 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
 <script src="js/cara.js" defer></script>
 <script src="js/vinos.js" defer></script>
 <script type="module" src="js/reservar.js"></script>
+<script src="js/ticket.js" defer></script>
 </body>
 </html>
