@@ -144,6 +144,77 @@ img{display:block;max-width:100%}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
   .open .leaf{opacity:0}
 }
+
+/* ===== Reservar: portal → escalera → mesa ===== */
+.reservar{padding:clamp(48px,8vw,96px) var(--gutter);background:var(--ink);color:var(--chalk)}
+.res-shell{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px)}
+.res-photo{margin:0;position:relative;border-radius:22px;overflow:hidden;min-height:420px;background:#20242f}
+.res-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+.res-photo img.on{opacity:1}
+html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
+.res-panel{min-width:0;display:flex;flex-direction:column;gap:18px}
+.res-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rail{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex:1;min-width:0;font-family:var(--plate);font-size:.78rem}
+.rail li{padding:5px 10px;border-radius:999px;border:1px solid rgba(244,245,247,.35);color:rgba(244,245,247,.75);white-space:nowrap}
+.rail li[aria-current="step"]{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+.rail li.done{color:var(--chalk);border-color:var(--chalk)}
+.call{font-family:var(--plate);font-size:.85rem;color:var(--chalk);white-space:nowrap}
+.close{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,245,247,.45);background:transparent;color:var(--chalk);font-size:1.4rem;line-height:1;cursor:pointer}
+.res-h{margin:0;font-weight:700;font-stretch:84%;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.012em;line-height:1}
+.stage{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
+.say{padding:0;font-size:1.25rem;font-weight:500;margin-bottom:6px}
+.q{margin:6px 0 0;font-family:var(--plate);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(244,245,247,.8)}
+.exp{display:grid;gap:10px}
+.exp label,.chips label{position:relative;cursor:pointer}
+.exp input,.chips input[type=radio]{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.exp span{display:grid;gap:2px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(244,245,247,.3);color:rgba(244,245,247,.82);transition:border-color .2s,background .2s}
+.exp b{color:var(--chalk);font-size:1.1rem}
+.exp input:checked+span{border-color:var(--chalk);background:rgba(244,245,247,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label>span{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(244,245,247,.35);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips input:checked+span{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+.chips input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.chips input:focus-visible+span,.exp input:focus-visible+span{outline:2px solid var(--pilot-glow);outline-offset:3px}
+.chips small{font-size:.75rem;opacity:.8}
+.dates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.js .nojs{display:none}
+.nojs{display:grid;gap:4px}.nojs input{font:inherit;padding:10px;border-radius:10px;border:0}
+.barra-mode .sala-only{display:none}
+.field{display:grid;gap:6px;font-weight:500}
+.field small{font-weight:400;opacity:.8}
+.field input,.field textarea{font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(244,245,247,.35);background:rgba(244,245,247,.06);color:var(--chalk);width:100%;box-sizing:border-box}
+.field input::placeholder{color:rgba(244,245,247,.55)}
+.field input:focus,.field textarea:focus{outline:2px solid var(--pilot-glow);outline-offset:1px}
+.err{margin:0;color:var(--pilot-glow);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.reservar .pill.solid{background:var(--chalk);color:var(--ink)}
+.reservar .pill.line{color:var(--chalk);border-color:rgba(244,245,247,.6)}
+.placecard{position:relative;background:var(--chalk);color:var(--ink);border-radius:6px;padding:26px 26px 22px;max-width:420px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 40px -24px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
+.placecard p{margin:0}
+.pc-k{display:flex;justify-content:space-between;gap:12px;font-family:var(--plate);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.pc-name{font-family:var(--plate);font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1;margin:14px 0 6px!important}
+.pc-when{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pc-note{margin-top:12px!important;padding-top:10px;border-top:1px dashed #9aa0ab;font-size:.95rem}
+.pc-stamp{margin-top:14px!important;font-family:var(--plate);font-size:.72rem;color:var(--pilot);text-transform:uppercase;letter-spacing:.06em}
+.js .ej{display:none}
+/* JS: the walk is a full-screen stage over the page */
+.js .reservar{display:none}
+.res-open .reservar{display:block;position:fixed;inset:0;z-index:50;overflow-y:auto;overscroll-behavior:contain;padding:clamp(14px,3vw,36px)}
+.res-open body{overflow:hidden}
+.res-open .close{display:inline-grid;place-items:center}
+.res-open .res-shell{min-height:calc(100svh - 2*clamp(14px,3vw,36px))}
+.res-open .res-photo{view-transition-name:res-photo}
+.res-open .res-h{view-transition-name:res-h}
+.js .stage[hidden]{display:none}
+@media (max-width:860px){
+  .res-shell{grid-template-columns:1fr}
+  .res-photo{min-height:0;aspect-ratio:16/9}
+  .res-open .res-shell{min-height:0}
+}
+.dates{mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:40px}
+@media (min-width:861px){.reservar[data-stage="mesa"] .placecard{margin-left:calc(-1 * clamp(90px,11vw,170px));margin-top:clamp(40px,10vh,120px)}}
+@media (max-width:560px){.res-top{flex-wrap:wrap}.rail{order:3;flex-basis:100%}.call{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.res-photo img{transition:none}::view-transition-group(*){animation:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -215,6 +286,74 @@ img{display:block;max-width:100%}
 </section>
 </main>
 
+<section class="reservar" id="reservar" aria-labelledby="h-res">
+  <div class="res-shell" role="dialog" aria-modal="true" aria-labelledby="h-res">
+    <figure class="res-photo" aria-hidden="true">
+      <img data-for="portal" src="assets/img/local.webp" alt="" width="500" height="900">
+      <img data-for="escalera" src="assets/img/local-2.webp" alt="" width="500" height="900" loading="lazy">
+      <img data-for="barra" src="assets/img/local-3.webp" alt="" width="500" height="900" loading="lazy">
+      <img data-for="mesa" src="assets/img/local-1.webp" alt="" width="500" height="900" loading="lazy">
+    </figure>
+    <div class="res-panel">
+      <div class="res-top">
+        <ol class="rail" aria-label="Pasos de la reserva">
+          <li data-step="portal">Portal</li><li data-step="escalera">Escalera</li><li data-step="mesa">La mesa</li>
+        </ol>
+        <a class="call" href="tel:+34600000000">Llamar (demo)</a>
+        <button class="close" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <h2 id="h-res" class="res-h">Reservar</h2>
+      <form id="res-form" action="#reserva-ejemplo" novalidate>
+        <fieldset class="stage" data-stage="portal">
+          <legend class="say">Estás en el portal. ¿Qué vienes a comer?</legend>
+          <div class="exp">
+            <label><input type="radio" name="experiencia" value="mercado" checked><span><b>Menú de mercado</b>En sala, noches de martes a sábado · 48 € (precio de demo)</span></label>
+            <label><input type="radio" name="experiencia" value="barra"><span><b>Vente X 20</b>En la barra, martes a jueves a las 13:30 · 10 plazas al día</span></label>
+          </div>
+          <p class="q" id="q-personas">¿Cuántos sois?</p>
+          <div class="chips personas" role="radiogroup" aria-labelledby="q-personas">
+            <label><input type="radio" name="personas" value="1"><span>1</span></label>
+            <label><input type="radio" name="personas" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="personas" value="3"><span>3</span></label>
+            <label><input type="radio" name="personas" value="4"><span>4</span></label>
+            <label class="sala-only"><input type="radio" name="personas" value="5"><span>5</span></label>
+            <label class="sala-only"><input type="radio" name="personas" value="6"><span>6</span></label>
+            <label class="sala-only"><input type="radio" name="personas" value="7"><span>7</span></label>
+            <label class="sala-only"><input type="radio" name="personas" value="8"><span>8</span></label>
+          </div>
+          <div class="acts"><button class="pill solid next" type="button">Subir la escalera</button></div>
+        </fieldset>
+        <fieldset class="stage" data-stage="escalera">
+          <legend class="say">Media escalera. Elige día y hora.</legend>
+          <p class="q" id="q-fecha">Día</p>
+          <div class="chips dates" role="radiogroup" aria-labelledby="q-fecha"><label class="nojs"><span>Día</span><input type="date" aria-label="Día"></label></div>
+          <p class="q" id="q-hora">Hora</p>
+          <div class="chips times" role="radiogroup" aria-labelledby="q-hora"><label class="nojs"><span>Hora</span><input type="time" aria-label="Hora" value="20:30"></label></div>
+          <p class="err" id="res-err" role="alert" hidden></p>
+          <label class="field" for="res-nota">Alergias o intolerancias <small>(sala lo revisa con cocina)</small>
+            <textarea id="res-nota" rows="2" autocomplete="off"></textarea></label>
+          <label class="field" for="res-nombre">Nombre
+            <input id="res-nombre" type="text" autocomplete="name" required></label>
+          <label class="field" for="res-tel">Teléfono
+            <input id="res-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000 (demo)" required></label>
+          <div class="acts"><button class="pill solid" type="submit">Llegar a la mesa</button><button class="pill line back" type="button">Volver al portal</button></div>
+        </fieldset>
+      </form>
+      <div class="stage" data-stage="mesa" id="reserva-ejemplo" tabindex="-1">
+        <div class="placecard">
+          <p class="pc-k"><span class="pc-mesa">Mesa para 2</span> <span class="pc-exp">Menú de mercado</span></p>
+          <p class="pc-name">Invitada Demo</p>
+          <p class="pc-when">jueves · 20:30 <span class="ej">(ejemplo)</span></p>
+          <p class="pc-note">Nota: sésamo · pendiente de revisar con cocina</p>
+          <p class="pc-stamp">Reserva de demostración · no se ha enviado nada</p>
+        </div>
+        <div class="acts"><a class="pill solid" href="vinos/">Ver los vinos</a><a class="pill line home" href="#">Volver al inicio</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <script>
 (() => {
   const dots = document.getElementById('dots');
@@ -274,5 +413,6 @@ img{display:block;max-width:100%}
   addEventListener('hashchange', fromHash); fromHash();
 })();
 </script>
+<script type="module" src="js/reservar.js"></script>
 </body>
 </html>
