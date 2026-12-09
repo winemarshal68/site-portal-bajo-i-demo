@@ -675,7 +675,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
   let raf = 0;
   const frame = () => {
     raf = 0;
-    if (!mq.matches) { chs.forEach(c => c.style.cssText = ''); return; }
+    if (!mq.matches) { chs.forEach(c => { c.style.cssText = ''; c.inert = false; }); return; }
     const r = track.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight));
     chs.forEach((c, i) => {
@@ -685,6 +685,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
       c.style.setProperty('--o', o.toFixed(3)); c.style.setProperty('--t', t.toFixed(3));
       c.style.setProperty('--k', (1.1 - 0.1 * clamp((p - a) / (b - a))).toFixed(4));
       c.classList.toggle('on', t > .5); rail[i]?.classList.toggle('on', t > .5);
+      c.inert = t <= .5; // an unlit chapter's link must not take focus
     });
     // Scrub the table clip with scroll: arriving at the table is the peak.
     if (scrub && navigator.connection?.saveData !== true) {

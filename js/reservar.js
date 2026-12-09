@@ -21,10 +21,16 @@ const save = patch => { const b = { ...load(), ...patch }; sessionStorage.setIte
 const radio = name => form.querySelector(`input[name="${name}"]:checked`)?.value;
 const experience = () => radio('experiencia') || 'mercado';
 
+// La barra seats at most 4: hide 5–8 and clamp, whichever stage we are on.
+function syncExp() {
+  const barra = experience() === 'barra';
+  sec.classList.toggle('barra-mode', barra);
+  if (barra && +radio('personas') > 4) form.querySelector('input[name="personas"][value="4"]').checked = true;
+}
+
 function renderDates() {
   const exp = experience();
-  sec.classList.toggle('barra-mode', exp === 'barra');
-  if (exp === 'barra' && +radio('personas') > 4) form.querySelector('input[name="personas"][value="4"]').checked = true;
+  syncExp();
   const slots = slotsFor(exp);
   const byDate = Map.groupBy ? Map.groupBy(slots, s => s.date) : slots.reduce((m, s) => m.set(s.date, [...(m.get(s.date) || []), s]), new Map());
   const b = load();
@@ -73,8 +79,9 @@ function photoFor(stage) {
 
 function show(stage) {
   const b = load();
-  if (stage === 'mesa' && !b.ts) return history.replaceState(null, '', '#reservar/portal'), show('portal');
+  if (stage === 'mesa' && !b.ts) return history.replaceState(history.state, '', '#reservar/portal'), show('portal');
   const apply = () => {
+    syncExp();
     for (const n of STAGES) stageEl(n).hidden = n !== stage;
     sec.querySelectorAll('.rail li').forEach(li => {
       const i = STAGES.indexOf(li.dataset.step), c = STAGES.indexOf(stage);
@@ -87,14 +94,18 @@ function show(stage) {
     $('.res-h').textContent = stage === 'mesa' ? 'Ya tienes mesa.' : 'Reservar';
     if (stage === 'escalera') renderDates();
     if (stage === 'mesa') renderCard(b);
+    // Focus after the stage is in the DOM: the chosen day on escalera, the card on mesa.
+    const st = stageEl(stage);
+    const target = stage === 'mesa' ? st : stage === 'escalera'
+      ? st.querySelector('input[name=fecha]:checked, input[name=fecha]:not(:disabled)')
+      : st.querySelector('input:checked, input, button');
+    requestAnimationFrame(() => target?.focus({ preventScroll: stage === 'portal' }));
   };
   const first = current === null;
   current = stage;
   sec.dataset.ready = '';
   const settled = () => { if (current === stage) sec.dataset.ready = stage; };
   if (!first && !reduce && document.startViewTransition) document.startViewTransition(apply).finished.finally(settled); else { apply(); settled(); }
-  const target = stage === 'mesa' ? stageEl('mesa') : stageEl(stage).querySelector('input:checked, input, button');
-  requestAnimationFrame(() => target?.focus({ preventScroll: stage === 'portal' }));
 }
 
 function open(stage) {
@@ -106,20 +117,32 @@ function open(stage) {
   show(stage);
 }
 
-function close() {
+// One teardown for every way out (×, Escape, "Volver al inicio", browser Back).
+function teardown() {
   current = null;
   root.classList.remove('res-open');
   document.querySelectorAll('body > header, body > main, body > footer').forEach(el => el.inert = false);
-  history.pushState(null, '', preHash || location.pathname + location.search);
   const o = opener; opener = null;
   if (o && o.isConnected) o.focus({ preventScroll: true });
 }
 
+// Walk entries carry {pbi: n}, n = how many walk entries deep. Closing goes back past all of them,
+// so Back afterwards leaves the site instead of reopening the walk.
+const depth = () => history.state?.pbi || 0;
+function go(stage) { history.pushState({ pbi: depth() + 1 }, '', '#reservar/' + stage); route(); }
+function close() {
+  if (depth()) history.go(-depth()); // hashchange → route → teardown
+  else { history.replaceState(null, '', preHash || location.pathname + location.search); teardown(); }
+}
+
 function route() {
   const m = location.hash.match(/^#reservar(?:\/(\w+))?$/);
-  if (!m) { if (root.classList.contains('res-open')) { current = null; root.classList.remove('res-open'); document.querySelectorAll('body > header, body > main, body > footer').forEach(el => el.inert = false); } return; }
+  if (!m) { if (root.classList.contains('res-open')) teardown(); return; }
   const stage = STAGES.includes(m[1]) ? m[1] : 'portal';
-  if (!m[1]) history.replaceState(null, '', '#reservar/portal');
+  if (!depth()) { // opened from a link or a typed URL: put the plain page underneath the walk
+    history.replaceState(null, '', location.pathname + location.search);
+    history.pushState({ pbi: 1 }, '', '#reservar/' + stage);
+  } else if (!m[1]) history.replaceState(history.state, '', '#reservar/portal');
   open(stage);
 }
 
@@ -131,7 +154,7 @@ document.addEventListener('click', e => {
   opener = a;
   if (!location.hash.startsWith('#reservar')) preHash = location.hash;
   if (a.dataset.exp) { const r = form.querySelector(`input[name="experiencia"][value="${a.dataset.exp}"]`); if (r) r.checked = true; }
-  history.pushState(null, '', '#reservar/portal');
+  history.pushState({ pbi: 1 }, '', '#reservar/portal');
   route();
 });
 
@@ -142,9 +165,13 @@ form.addEventListener('change', e => {
 
 $('[data-stage="portal"] .next').addEventListener('click', () => {
   save({ experience: experience(), guests: +(radio('personas') || 2) });
-  location.hash = '#reservar/escalera';
+  go('escalera');
 });
-$('[data-stage="escalera"] .back').addEventListener('click', () => history.back());
+// Back one stage; if the walk started here (typed URL), step to portal without leaving the site.
+$('[data-stage="escalera"] .back').addEventListener('click', () => {
+  if (depth() > 1) history.back();
+  else { history.replaceState(history.state, '', '#reservar/portal'); route(); }
+});
 
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -155,7 +182,7 @@ form.addEventListener('submit', e => {
   err.hidden = !missing; err.textContent = missing;
   if (missing) return (!date || !time ? $('.dates input') : !name ? $('#res-nombre') : $('#res-tel'))?.focus();
   save({ experience: experience(), guests: +(radio('personas') || 2), date, time, note: $('#res-nota').value.trim(), name, phone, ts: Date.now() });
-  location.hash = '#reservar/mesa';
+  go('mesa');
 });
 
 $('.close').addEventListener('click', close);
@@ -168,6 +195,6 @@ if (saved.experience) { const r = form.querySelector(`input[name="experiencia"][
 if (saved.guests) { const r = form.querySelector(`input[name="personas"][value="${saved.guests}"]`); if (r) r.checked = true; }
 for (const [id, k] of [['res-nota', 'note'], ['res-nombre', 'name'], ['res-tel', 'phone']]) if (saved[k]) $('#' + id).value = saved[k];
 
-window.PBI = Object.assign(window.PBI || {}, { openReservar: (stage = 'portal') => { location.hash = '#reservar/' + stage; } });
+window.PBI = Object.assign(window.PBI || {}, { openReservar: (stage = 'portal') => { if (!location.hash.startsWith('#reservar')) preHash = location.hash; go(stage); } });
 addEventListener('hashchange', route);
 route();
