@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carta de vinos · Portal Bajo i (demo)</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(../assets/fonts/bricolage.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../assets/fonts/courier-prime-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../assets/fonts/courier-prime-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--enamel:#b3bfe0;--ink:#171a26;--ink-2:#2b3044;--ink-soft:#3c4258;--chalk:#f4f5f7;--pilot:#ff4a1c;--plate:"Courier Prime",ui-monospace,monospace;--gutter:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-stretch:96%;font-size:1.0625rem;line-height:1.5;color:var(--ink);background:var(--enamel)}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:16px;padding:18px var(--gutter)}
+.top img{width:120px;height:auto}
+.top .demo{margin-left:auto;font-family:var(--plate);font-size:.75rem;color:var(--ink-soft)}
+main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,64px) var(--gutter) 80px}
+h1{font-weight:740;font-stretch:80%;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;letter-spacing:-.03em;margin:0 0 .3em}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--chalk);font-weight:600;text-decoration:none}
+.pill.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.carta{background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:clamp(22px,4vw,44px);box-shadow:8px 8px 0 var(--ink-2)}
+.carta h2{font-family:var(--plate);font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:0 0 14px}
+.carta section+section{margin-top:28px}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #e3e5ea}
+.row::after{content:"";grid-column:2;grid-row:1;border-bottom:1px dotted #8a90a0;transform:translateY(-4px)}
+.row b{font-weight:650}.row small{display:block;color:var(--ink-soft);font-size:.85rem}
+.row .p{grid-column:3;font-variant-numeric:tabular-nums;font-weight:700}
+.stamp{margin:22px 0 0;font-family:var(--plate);font-size:.75rem;color:var(--pilot);text-transform:uppercase;letter-spacing:.06em}
+.lede{max-width:46ch;color:var(--ink-2)}
+@media print{body{background:#fff}.top .demo,.acts,.lede{display:none}.carta{box-shadow:none;border:0;padding:0}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../"><img src="../assets/img/portal-bajo-i.svg" alt="Portal Bajo i, inicio" width="231" height="80"></a><span class="demo">Demo privada · datos de ejemplo</span></header>
+<main>
+  <h1>Carta de vinos</h1>
+  <p class="lede">La misma carta que abre el código QR de la mesa. Precio por copa y por botella, a la vista.</p>
+  <div class="carta">
+    <section aria-labelledby="h-copas"><h2 id="h-copas">Por copas</h2>
+      <div class="row"><b>Tinto de la casa A <small>Copa de 125 ml</small></b><span class="p">7 €</span></div>
+    </section>
+    <section aria-labelledby="h-bot"><h2 id="h-bot">Botellas</h2>
+      <div class="row"><b>Blanco de la casa A</b><span class="p">32 €</span></div>
+      <div class="row"><b>Blanco de la casa B</b><span class="p">34 €</span></div>
+    </section>
+    <p class="stamp">Muestra · fecha 9 dic 2026 · vinos y precios de ejemplo</p>
+  </div>
+  <div class="acts"><a class="pill" href="../#reservar">Reservar</a><button class="pill line" type="button" onclick="print()">Ver como lista impresa</button></div>
+</main>
+</body>
+</html>

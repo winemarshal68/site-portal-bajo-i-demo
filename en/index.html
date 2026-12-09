@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal Bajo i · Granada (demo)</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(../assets/fonts/bricolage.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../assets/fonts/courier-prime-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../assets/fonts/courier-prime-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--enamel:#b3bfe0;--ink:#171a26;--ink-2:#2b3044;--ink-soft:#3c4258;--chalk:#f4f5f7;--pilot:#ff4a1c;--plate:"Courier Prime",ui-monospace,monospace;--gutter:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-stretch:96%;font-size:1.0625rem;line-height:1.5;color:var(--ink);background:var(--enamel)}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:16px;padding:18px var(--gutter)}
+.top img{width:120px;height:auto}
+.top .demo{margin-left:auto;font-family:var(--plate);font-size:.75rem;color:var(--ink-soft)}
+main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,64px) var(--gutter) 80px}
+h1{font-weight:740;font-stretch:80%;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;letter-spacing:-.03em;margin:0 0 .3em}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--chalk);font-weight:600;text-decoration:none}
+.pill.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{padding:22px 0;border-top:1px solid rgba(23,26,38,.2)}
+h2{font-size:1.4rem;margin:0 0 8px}
+p{max-width:52ch;margin:0 0 10px}
+.note{font-family:var(--plate);font-size:.75rem;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<header class="top"><a href="../"><img src="../assets/img/portal-bajo-i.svg" alt="Portal Bajo i, Spanish home page" width="231" height="80"></a><span class="demo">Private demo · sample data · <a href="../" lang="es" hreflang="es">Español</a></span></header>
+<main>
+  <h1>No menu. The market decides.</h1>
+  <p>Every day the kitchen cooks from what the market brings. You choose how many courses; the dishes are a surprise.</p>
+  <section aria-labelledby="h-book"><h2 id="h-book">Book</h2>
+    <p>Market menu in the dining room, Tuesday to Saturday evenings, 48 € (sample price). Vente X 20: five courses at the bar, Tuesday to Thursday at 13:30, 10 places a day.</p>
+    <p>Tell us about allergies or intolerances when you book. The floor team checks them with the kitchen before you arrive.</p>
+    <div class="acts"><a class="pill" href="../#reservar">Book a table</a></div>
+  </section>
+  <section aria-labelledby="h-wine"><h2 id="h-wine">Wine</h2>
+    <p>See the wine list, by the glass and by the bottle, with prices, before you sit down.</p>
+    <div class="acts"><a class="pill line" href="../vinos/">Open the wine list</a></div>
+  </section>
+  <section aria-labelledby="h-visit"><h2 id="h-visit">Visit</h2>
+    <p>C. Azorín 8, Ronda, 18004 Granada. <a href="https://www.google.com/maps/search/?api=1&amp;query=C.%20Azor%C3%ADn%208%2C%2018004%20Granada" rel="noopener" target="_blank">Map</a></p>
+    <p class="note">Opening hours and step-free access to be confirmed.</p>
+  </section>
+</main>
+</body>
+</html>
