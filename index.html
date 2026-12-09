@@ -75,17 +75,22 @@ img{display:block;max-width:100%}
 .screw.a{top:12px;left:12px}.screw.b{top:12px;right:12px}.screw.c{bottom:12px;left:12px}.screw.d{bottom:12px;right:12px}
 
 .door{position:relative;min-height:min(62svh,520px);border-radius:18px;overflow:hidden;background:#20242f;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.35) inset;perspective:1100px}
-.door .room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:scale(1.12);filter:saturate(.9) brightness(.85);transition:transform 1.6s var(--ease-out),filter 1.6s var(--ease-out)}
+.door .room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-6px)) scale(1.12);filter:saturate(.9) brightness(.85);transition:transform 1.6s var(--ease-out),filter 1.6s var(--ease-out)}
 .leaf{position:absolute;top:0;bottom:0;width:50%;background-image:url(assets/img/local.webp);background-size:200% auto;background-position-y:22%;transition:transform 1.3s var(--ease-out),filter 1.3s var(--ease-out);backface-visibility:hidden}
 .leaf.l{left:0;background-position-x:0;transform-origin:left center}
 .leaf.r{right:0;background-position-x:100%;transform-origin:right center}
 .door .caption{position:absolute;left:0;right:0;bottom:0;padding:22px 20px 18px;color:#fff;background:linear-gradient(rgba(16,18,26,0),rgba(16,18,26,.55) 30%,rgba(16,18,26,.78));opacity:0;transform:translateY(10px);transition:opacity .8s .55s var(--ease-out),transform .8s .55s var(--ease-out)}
 .door .caption p{margin:0 0 10px;font-size:1.06rem;line-height:1.38;font-weight:500;text-wrap:pretty}
 .door .caption a{font-weight:650;color:#fff}
-.open .leaf.l{transform:rotateY(-104deg);filter:brightness(.6)}
-.open .leaf.r{transform:rotateY(104deg);filter:brightness(.6)}
-.open .room{transform:scale(1);filter:none}
-.open .caption{opacity:1;transform:none}
+.open .leaf.l,html:not(.js) .leaf.l{transform:rotateY(-104deg);filter:brightness(.6)}
+.open .leaf.r,html:not(.js) .leaf.r{transform:rotateY(104deg);filter:brightness(.6)}
+.open .room{transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-6px)) scale(1.04);filter:none}
+/* light on brushed aluminium follows the pointer */
+.intercom::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent calc(30% + var(--px,0)*28%),rgba(255,255,255,.26) calc(42% + var(--px,0)*28%),transparent calc(54% + var(--px,0)*28%));mix-blend-mode:soft-light}
+[data-live="robot"]{transition:transform .5s var(--ease-out);transform-origin:50% 90%}
+[data-live="robot"]:hover,[data-live="robot"]:focus-visible{transform:rotate(-7deg) translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.door .room{transform:none!important}[data-live]{transition:none}[data-live="robot"]:hover{transform:none}}
+.open .caption,html:not(.js) .door .caption{opacity:1;transform:none}
 
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
 .grille-row{display:grid;gap:12px}
@@ -106,7 +111,8 @@ img{display:block;max-width:100%}
 .plate .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plate .knob{width:44px;height:32px;border-radius:999px;flex:none;position:relative;background:radial-gradient(ellipse at 50% 30%,#fff,#e5e7ea 60%,#c4c8ce);box-shadow:0 0 0 2px #575d6a,0 3px 0 #8c929c,0 5px 8px -2px rgba(0,0,0,.45);transition:transform .12s ease,box-shadow .12s ease}
 .plate .knob::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#7d838d;transition:background .3s,box-shadow .3s}
-.plate:hover .knob{transform:translateY(1px)}
+.plate:hover .knob,.plate:focus-visible .knob{transform:translateY(1px)}
+.plate:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .plate:active .knob,.plate[aria-pressed="true"] .knob{transform:translateY(3px);box-shadow:0 0 0 2px #575d6a,0 0 0 #8c929c,0 1px 3px rgba(0,0,0,.4)}
 .plate.ring .knob::after{background:var(--pilot);box-shadow:inset 0 -1px 1px rgba(120,20,0,.5),0 1px 3px rgba(255,74,28,.55)}
 
@@ -139,6 +145,7 @@ img{display:block;max-width:100%}
   .open .leaf{opacity:0}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -231,25 +238,39 @@ img{display:block;max-width:100%}
     ['Ismael', '¿Qué hay?'],
     ['Desde arriba', 'Sorpresa.'],
   ];
-  let timers = [];
+  let timers = [], speaking = false;
   const say = ([who, line]) => { screen.innerHTML = `<span class="who">${who}</span><span class="line">«${line}»</span>`; };
   const reset = () => {
     timers.forEach(clearTimeout); timers = [];
-    portero.classList.remove('speaking'); door.classList.remove('open');
+    speaking = false; portero.classList.remove('speaking'); door.classList.remove('open');
     btn.setAttribute('aria-pressed', 'false');
     btn.querySelector('.name').textContent = 'Toca el timbre';
     screen.innerHTML = '<span class="who">Portero · Bajo i</span><span class="line">Pulsa el timbre del bajo.</span>';
   };
+  const openDoor = () => { speaking = false; portero.classList.remove('speaking'); btn.setAttribute('aria-pressed','true'); btn.querySelector('.name').textContent = 'Volver a llamar'; say(script[4]); door.classList.add('open'); };
+  window.PBI = Object.assign(window.PBI || {}, { openDoor });
+  reset();
   btn.addEventListener('click', () => {
+    if (speaking) return;
     if (btn.getAttribute('aria-pressed') === 'true') return reset();
     btn.setAttribute('aria-pressed', 'true');
     btn.querySelector('.name').textContent = 'Volver a llamar';
-    if (reduce) { say(script[4]); door.classList.add('open'); return; }
-    portero.classList.add('speaking');
+    if (reduce) return openDoor();
+    speaking = true; portero.classList.add('speaking');
     script.forEach((s, n) => timers.push(setTimeout(() => say(s), 350 + n * 1150)));
-    timers.push(setTimeout(() => { portero.classList.remove('speaking'); door.classList.add('open'); }, 350 + script.length * 1150));
+    timers.push(setTimeout(openDoor, 350 + script.length * 1150));
   });
-  const fromHash = () => { if (location.hash === '#historia' && btn.getAttribute('aria-pressed') !== 'true') { btn.setAttribute('aria-pressed','true'); btn.querySelector('.name').textContent = 'Volver a llamar'; say(script[4]); door.classList.add('open'); } };
+  const fromHash = () => { if (location.hash === '#historia' && btn.getAttribute('aria-pressed') !== 'true') { timers.forEach(clearTimeout); timers = []; openDoor(); } };
+  const hero = document.querySelector('.hero');
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    let raf = 0, ev = null;
+    hero.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0; const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', (((ev.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      hero.style.setProperty('--py', (((ev.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    }); });
+    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+  }
   addEventListener('hashchange', fromHash); fromHash();
 })();
 </script>
