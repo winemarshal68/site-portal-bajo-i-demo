@@ -16,7 +16,7 @@
 :root{
   --enamel:#b3bfe0; --enamel-hi:#c9d2ec; --enamel-lo:#8f9dcb;
   --ink:#171a26; --ink-2:#2b3044; --ink-soft:#3c4258;
-  --chalk:#f4f5f7; --pilot:#ff4a1c; --pilot-glow:#ff7a52;
+  --chalk:#f4f5f7; --pilot:#ff4a1c; --pilot-glow:#ff7a52; --pilot-ink:#c2330f;
   --alu-1:#eef0f3; --alu-2:#c3c8cf; --alu-3:#dde0e5; --alu-4:#aab0b9;
   --display:"Bricolage",system-ui,sans-serif;
   --plate:"Courier Prime",ui-monospace,monospace;
@@ -195,7 +195,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
 .pc-name{font-family:var(--plate);font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1;margin:14px 0 6px!important}
 .pc-when{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
 .pc-note{margin-top:12px!important;padding-top:10px;border-top:1px dashed #9aa0ab;font-size:.95rem}
-.pc-stamp{margin-top:14px!important;font-family:var(--plate);font-size:.72rem;color:var(--pilot);text-transform:uppercase;letter-spacing:.06em}
+.pc-stamp{margin-top:14px!important;font-family:var(--plate);font-size:.72rem;color:var(--pilot-ink);text-transform:uppercase;letter-spacing:.06em}
 .js .ej{display:none}
 /* JS: the walk is a full-screen stage over the page */
 .js .reservar{display:none}
@@ -232,7 +232,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
 .barra .lede{font-size:clamp(1.2rem,1.8vw,1.5rem);margin:0 0 22px;max-width:28ch}
 .pases{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:p}
 .pases li{counter-increment:p;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.4);border:1px solid rgba(23,26,38,.16);font-weight:600;transition:transform .25s var(--ease-out),background .25s}
-.pases li::before{content:counter(p);font-family:var(--plate);font-size:.8rem;margin-right:8px;color:var(--pilot)}
+.pases li::before{content:counter(p);font-family:var(--plate);font-size:.8rem;margin-right:8px;color:var(--pilot-ink)}
 .pases li:hover{transform:translateY(-2px);background:rgba(255,255,255,.7)}
 .barra .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 28px;font-family:var(--plate);font-size:.95rem}
 /* Vinos */
@@ -247,7 +247,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
 .carta dl div::after{content:"";order:1;flex:1;border-bottom:1px dotted #8a90a0;transform:translateY(-4px)}
 .carta dt{font-weight:600}.carta dt small{font-weight:400;color:var(--ink-soft);margin-left:4px}
 .carta dd{order:2;margin:0;font-variant-numeric:tabular-nums;font-weight:700}
-.carta .stamp{grid-column:1/-1;margin:8px 0 0;font-family:var(--plate);font-size:.75rem;color:var(--pilot);text-transform:uppercase;letter-spacing:.06em}
+.carta .stamp{grid-column:1/-1;margin:8px 0 0;font-family:var(--plate);font-size:.75rem;color:var(--pilot-ink);text-transform:uppercase;letter-spacing:.06em}
 /* La casa: continuous-world scroll chapter */
 .casa{background:var(--ink);color:var(--chalk)}
 .casa-stage{position:static;display:grid;gap:clamp(48px,8vw,96px);padding:clamp(64px,9vw,120px) var(--gutter)}
