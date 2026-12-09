@@ -27,7 +27,7 @@ await check('closing with browser Back returns focus to the opener', () => withP
 }));
 
 await check('"Reservar en la barra" hides 5–8 guests from the start', () => withPage({ viewport: DESKTOP }, async page => {
-  await page.goto(BASE + '/'); await page.click('a[data-exp="barra"]'); await ready(page, 'portal');
+  await page.goto(BASE + '/'); await page.click('#side-a .flip'); await page.waitForTimeout(900); await page.click('a[data-exp="barra"]'); await ready(page, 'portal');
   assert.equal(await page.isVisible('input[name=personas][value="6"] + span'), false);
 }));
 

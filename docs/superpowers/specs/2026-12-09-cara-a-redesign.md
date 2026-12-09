@@ -11,11 +11,11 @@ David Toutain team (full-bleed candid photos, names on the image).
 
 ## The idea
 The restaurant's own vinyl placemats become the site's object. The menu is a record.
-- **Cara A = Vente X 20** (barra, M–X–J 13:30, 10 plazas, 20 €, five courses: aperitivo, entrante,
+- **Cara A = Menú de mercado** (sala, noches, 48 € demo). Tracks are "pase 1…7 · sorpresa": the guest
+  chooses how many, the kitchen chooses which. The house's main record, so it plays first (Marshal, 2026-12-09: the A-side is the hit, the B-side the limited extra).
+- **Cara B = Vente X 20** (barra, M–X–J 13:30, 10 plazas, 20 €, five courses: aperitivo, entrante,
   pescado, carne, postre — from his Instagram). Each course is a track; its album cover is one of his
-  Instagram dish photos.
-- **Cara B = Menú de mercado** (sala, noches, 48 € demo). Tracks are "pase 1…7 · sorpresa": the guest
-  chooses how many, the kitchen chooses which. Flip the record to reach it.
+  Instagram dish photos. Flip the record to reach it.
 - **Vinos = la caja**: a crate of LPs, one per wine style. Pulling one out shows the bottles as the
   back-cover tracklist. Sample data: La Higuera's carta, loaded live from
   `api-menu.nexogrx.es/menu/la-higuera-demo/all`, embedded copy as fallback. Labelled as sample.

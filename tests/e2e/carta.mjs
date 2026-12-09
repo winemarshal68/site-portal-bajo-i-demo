@@ -39,5 +39,6 @@ await check('English page shares the new look: same font and wordmark', () => wi
   assert.match(await page.$eval('body', b => getComputedStyle(b).fontFamily), /Questrial/);
   assert.ok(await page.$('header img[src$="portal-bajo-i.svg"]'));
   for (const s of ['Side A', 'Side B', '20 €', '48 €']) assert.ok((await page.textContent('main')).includes(s), s);
+  assert.match(await page.textContent('.side:first-of-type'), /Side A[\s\S]*Market menu[\s\S]*48 €/);
 }));
 done();

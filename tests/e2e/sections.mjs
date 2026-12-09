@@ -27,7 +27,7 @@ await check('shop shows all eight robots at 60 €, the mug and sweatshirts at 2
 }));
 
 await check('Vente X 20 opens the walk with the bar preselected', () => withPage({ viewport: DESKTOP }, async page => {
-  await page.goto(BASE + '/'); await page.click('#cara-a a[data-exp="barra"]');
+  await page.goto(BASE + '/'); await page.click('#side-a .flip'); await page.waitForTimeout(900); await page.click('#cara-a a[data-exp="barra"]');
   await page.waitForSelector('.reservar[data-ready="portal"]');
   assert.equal(await page.isChecked('input[name="experiencia"][value="barra"]'), true);
 }));
