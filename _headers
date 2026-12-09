@@ -7,6 +7,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /images/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=604800
 
 # HTML — never cache (always revalidate)
 /*.html
@@ -20,3 +22,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  X-Robots-Tag: noindex, nofollow
