@@ -9,7 +9,11 @@
     Naranjas: ['#e3782c', '#2a1606'], Generosos: ['#b67a2c', '#1f1206'], Dulces: ['#2e1a12', '#e9b97a'] };
   const SPARE = [['#c9d3c0', '#1d2a18'], ['#d7cde6', '#251a35'], ['#e8e2d4', '#1b1a18']];
   const vinos = document.getElementById('vinos'), crate = document.getElementById('crate'), bk = document.getElementById('back');
-  let groups = window.WINES || [], openIdx = -1;
+  // Carta order: sparkling first, then white, orange, rosé, red, fortified, sweet. Unknown styles go last.
+  const ORDER = ['Espumosos', 'Blancos', 'Naranjas', 'Rosados', 'Tintos', 'Generosos', 'Dulces'];
+  const rank = c => { const i = ORDER.indexOf(c); return i < 0 ? ORDER.length : i; };
+  const inOrder = gs => [...gs].sort((a, b) => rank(a.cat) - rank(b.cat));
+  let groups = inOrder(window.WINES || []), openIdx = -1;
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const eur = v => v == null ? '' : v.toLocaleString('es-ES', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
@@ -27,7 +31,7 @@
     }).filter(g => g.wines.length);
   }
 
-  const cover = (g, i) => `<span class="cover"><span class="b">b°_i</span><span class="w">${esc(g.cat.toLowerCase())}</span><span class="v">vol. ${i + 1} · ${g.n} referencias</span></span>`;
+  const cover = (g, i) => `<span class="cover"><span class="b">b°_i</span><span class="w">${esc(g.cat.toLowerCase())}</span><span class="v">${g.n} vinos</span></span>`;
 
   function render() {
     crate.style.setProperty('--n', groups.length);
@@ -62,7 +66,7 @@
     .then(d => {
       const live = fromFeed(d.wine_categories);
       if (!live.length) return;
-      groups = live; render();
+      groups = inOrder(live); openIdx = -1; render();
       vinos.dataset.src = 'live';
     })
     .catch(() => { vinos.dataset.src = 'fallback'; });

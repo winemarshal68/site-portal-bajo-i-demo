@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T12:52:18.160Z",
+        "reason": "Claude: booking-walk photos sit at opacity 0 until their step is active (crossfade in js/reservar.js); each is shown in its stage"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T12:52:18.173Z",
+        "reason": "Marshal approved the Cara A sketch (2026-12-09, 'Yes, build it'); the linen tone is the restaurant's tablecloth under the vinyl placemats"
+      }
+    ]
+  }
+}

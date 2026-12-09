@@ -91,7 +91,9 @@ html:not(.js) .flip,html:not(.js) .play{display:none}
 .cue{position:absolute;left:5vw;bottom:26px;z-index:5;max-width:36ch}
 .cue h1{font-weight:400;font-size:clamp(20px,1.7vw,24px);line-height:1.2}
 .cue p{color:var(--soft);font-size:14px;margin-top:4px}
-.play{margin-top:10px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.play,#mute{margin-top:10px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+#mute{margin-left:18px;color:var(--soft);border-color:var(--rule)}
+#mute[hidden]{display:none}
 
 /* ── Vinos: the crate ── */
 .vinos{padding:110px 30px 120px;border-top:1px solid var(--rule)}
@@ -107,8 +109,8 @@ html:not(.js) .flip,html:not(.js) .play{display:none}
 .lp[aria-expanded=true]{--lift:-120px}
 .cover{position:absolute;inset:0;overflow:hidden;color:var(--fg);background:var(--bg);box-shadow:0 1px 0 rgba(0,0,0,.08),-10px 0 24px -14px rgba(0,0,0,.5);text-align:left}
 .cover::before{content:"";position:absolute;right:-12%;top:-12%;width:70%;height:70%;background:repeating-linear-gradient(135deg,var(--fg) 0 3px,transparent 3px 11px);opacity:.9;border-radius:50%}
-.cover .w{position:absolute;left:16px;bottom:44px;font-size:44px;line-height:.9;letter-spacing:-.02em}
-.cover .v{position:absolute;left:16px;bottom:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.cover .w{position:absolute;left:14px;top:40px;font-size:27px;line-height:.9;letter-spacing:-.02em}
+.cover .v{position:absolute;left:14px;top:76px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
 .cover .b{position:absolute;left:16px;top:14px;font-size:14px}
 .back{max-width:1200px;margin:56px auto 0;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
 .back[hidden]{display:none}
@@ -258,7 +260,6 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
  body>header{padding:12px 18px}
  .mark img{width:84px}
  .top-nav{gap:14px;font-size:15px}
- #snd span{display:none}
  .deck{height:auto;min-height:0;padding:84px 0 0}
  .sleeve{position:relative;left:auto;top:auto;margin:0 auto;transform:none}
  .rec{left:50%;top:84px;margin:0 0 0 calc(var(--S) * -.48);transform:translateY(calc(var(--S) * .30))}
@@ -321,7 +322,7 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
   <div class="cue">
     <h1 id="h-cara">Baja, que ya está la comida.</h1>
     <p>Cocina de mercado de Ismael Delgado, en un bajo de la calle Azorín. Cada pase, un corte; el mercado elige el orden.</p>
-    <button class="play" id="play" type="button">Poner la aguja</button>
+    <button class="play" id="play" type="button">Poner la aguja</button><button id="mute" type="button" hidden>Silenciar</button>
   </div>
 
   <div class="liner">

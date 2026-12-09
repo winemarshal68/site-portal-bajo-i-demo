@@ -37,4 +37,19 @@ await check('opening a second LP closes the first; clicking it again closes it',
   await page.click('#crate .lp >> nth=1');
   assert.equal(await page.isVisible('#back'), false);
 }));
+await check('styles run like a Spanish carta: sparkling, white, rosé, red, fortified, sweet', () => withPage({ viewport: DESKTOP }, async page => {
+  await page.route(FEED, r => r.abort());
+  await page.goto(BASE + '/'); await page.waitForSelector('#vinos[data-src="fallback"]');
+  const names = await page.$$eval('#crate .lp .w', ws => ws.map(w => w.textContent));
+  const want = ['espumosos', 'blancos', 'rosados', 'tintos', 'generosos', 'dulces'].filter(n => names.includes(n));
+  assert.deepEqual(names.filter(n => want.includes(n)), want);
+}));
+
+await check('each LP name sits above the crate front, readable without hovering', () => withPage({ viewport: DESKTOP }, async page => {
+  await page.route(FEED, r => r.abort());
+  await page.goto(BASE + '/'); await page.waitForSelector('#vinos[data-src="fallback"]');
+  const front = await page.$eval('#crate', c => c.getBoundingClientRect().bottom - 120);
+  const bottoms = await page.$$eval('#crate .lp .w', ws => ws.map(w => w.getBoundingClientRect().bottom));
+  for (const b of bottoms) assert.ok(b <= front, `name bottom ${b} hidden behind crate front at ${front}`);
+}));
 done();

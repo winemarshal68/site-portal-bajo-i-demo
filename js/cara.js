@@ -41,11 +41,12 @@
     crackle.volume = .25; crackle.play().catch(() => {});
     loop.volume = .55; loop.play().catch(() => {});
   }
-  function hush() { loop.pause(); crackle.pause(); }
+  function hush() { loop.pause(); crackle.pause(); drop.pause(); }
 
   function toggle() {
     playing = !playing;
     deck.classList.toggle('on', playing); setArm();
+    $('mute').hidden = !playing;
     $('play').textContent = playing ? 'Levantar la aguja' : 'Poner la aguja';
     rec.setAttribute('aria-label', playing ? 'Parar el disco' : 'Poner el disco');
     // Putting the needle down is the visitor's explicit act, so it may start the sound.
@@ -55,6 +56,7 @@
 
   function setSound(on) {
     sound = on; $('snd').setAttribute('aria-pressed', on);
+    $('mute').textContent = on ? 'Silenciar' : 'Con sonido';
     if (on && playing) { needle(); setTimeout(audio, 700); } else hush();
   }
 
@@ -112,6 +114,8 @@
   });
   $('play').addEventListener('click', toggle);
   $('snd').addEventListener('click', () => setSound(!sound));
+  // Mute without lifting the needle: the record keeps turning, the music stops.
+  $('mute').addEventListener('click', () => setSound(!sound));
   addEventListener('keydown', e => {
     if (!playing || e.target.closest('input,textarea,select') || document.documentElement.classList.contains('res-open')) return;
     if (e.key === 'ArrowRight') cue(cur + 1);

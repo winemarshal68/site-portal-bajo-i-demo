@@ -55,4 +55,18 @@ await check('no sound starts before the needle is put down', () => withPage({ vi
   await page.goto(BASE + '/'); await page.waitForTimeout(500);
   assert.equal(await page.$$eval('audio', as => as.every(a => a.paused)), true);
 }));
+await check('one tap mutes the music while the record keeps turning', () => withPage({ viewport: DESKTOP }, async page => {
+  await page.goto(BASE + '/');
+  await page.click('#play');
+  assert.equal(await page.isVisible('#mute'), true);
+  await page.click('#mute');
+  assert.equal(await page.$eval('#cara-a', d => d.classList.contains('on')), true, 'still playing');
+  assert.equal(await page.getAttribute('#snd', 'aria-pressed'), 'false');
+  assert.equal(await page.$$eval('audio', as => as.every(a => a.paused)), true);
+}));
+
+await check('phone: the header sound switch is labelled, not just an icon', () => withPage({ viewport: PHONE }, async page => {
+  await page.goto(BASE + '/');
+  assert.match(await page.innerText('#snd'), /\S/);
+}));
 done();
