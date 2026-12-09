@@ -6,3 +6,9 @@ output/
 .env.local
 *.log
 .nexo-create-state.json
+
+.superpowers/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/decision/
+node_modules/
