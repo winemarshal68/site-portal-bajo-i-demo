@@ -1,51 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Portal Bajo i · Granada (demo)</title>
+<meta name="description" content="Ismael Delgado's market cooking in a ground-floor flat on Calle Azorín, Granada. Private demo.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="alternate" hreflang="es" href="../">
+<link rel="preload" href="../assets/fonts/questrial-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bricolage";src:url(../assets/fonts/bricolage.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:"Courier Prime";src:url(../assets/fonts/courier-prime-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Courier Prime";src:url(../assets/fonts/courier-prime-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--enamel:#b3bfe0;--ink:#171a26;--ink-2:#2b3044;--ink-soft:#3c4258;--chalk:#f4f5f7;--pilot:#ff4a1c;--plate:"Courier Prime",ui-monospace,monospace;--gutter:clamp(20px,4vw,56px)}
+@font-face{font-family:"Questrial";font-weight:400;font-display:swap;src:url(../assets/fonts/questrial-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:"Questrial";font-weight:400;font-display:swap;src:url(../assets/fonts/questrial-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+:root{--cloth:#f4f2ee;--ink:#1b1a18;--soft:#6a6761;--rule:#d9d5cc}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-stretch:96%;font-size:1.0625rem;line-height:1.5;color:var(--ink);background:var(--enamel)}
+body{margin:0;background:var(--cloth);color:var(--ink);font:400 16px/1.5 "Questrial",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-synthesis:none}
+h1,h2,p,dl,dd{margin:0}
 a{color:inherit}
-.top{display:flex;align-items:center;gap:16px;padding:18px var(--gutter)}
-.top img{width:120px;height:auto}
-.top .demo{margin-left:auto;font-family:var(--plate);font-size:.75rem;color:var(--ink-soft)}
-main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,64px) var(--gutter) 80px}
-h1{font-weight:740;font-stretch:80%;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;letter-spacing:-.03em;margin:0 0 .3em}
-.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--chalk);font-weight:600;text-decoration:none}
-.pill.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-section{padding:22px 0;border-top:1px solid rgba(23,26,38,.2)}
-h2{font-size:1.4rem;margin:0 0 8px}
-p{max-width:52ch;margin:0 0 10px}
-.note{font-family:var(--plate);font-size:.75rem;color:var(--ink-soft)}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px}
+body>header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 30px 12px}
+.mark img{width:104px}
+.top-nav{display:flex;gap:24px;align-items:center}
+.top-nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.top-nav a.res{border-color:var(--ink)}
+.top-nav .lang{font-size:13px;color:var(--soft)}
+main{max-width:1120px;margin:0 auto;padding:50px 30px 90px}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:48px;align-items:end}
+h1{font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.01em}
+.lede{margin-top:18px;font-size:18px;max-width:40ch}
+.intro figure{margin:0;aspect-ratio:1;overflow:hidden}
+.intro figure img{width:100%;height:100%;object-fit:cover}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:70px}
+.side h2,.blk h2{font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.side h2 b{color:var(--ink);font-weight:400}
+.side h3{font-weight:400;font-size:28px;margin:16px 0 6px}
+.side p{color:var(--soft);max-width:44ch}
+.side dl{margin-top:14px}
+.side dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.side dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.side dd{font-variant-numeric:tabular-nums}
+.side .go{display:inline-block;margin-top:16px;border-bottom:1px solid var(--ink);padding-bottom:2px;text-decoration:none}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:70px}
+.blk p{margin-top:14px;max-width:36ch}
+.blk .note{color:var(--soft);font-size:14px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;height:48px;padding:0 22px;margin-top:16px;border:1px solid var(--ink);border-radius:2px;text-decoration:none}
+.pill.solid{background:var(--ink);color:var(--cloth)}
+.foot{padding:26px 30px 36px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+@media (max-width:760px){
+ body>header{padding:12px 18px}
+ .mark img{width:84px}
+ .top-nav{gap:14px;font-size:15px}
+ main{padding:30px 18px 70px}
+ .intro,.sides,.blocks{grid-template-columns:1fr;gap:34px}
+ .sides,.blocks{margin-top:48px}
+ .foot{padding:22px 18px 30px}
+}
 </style>
 </head>
 <body>
-<header class="top"><a href="../"><img src="../assets/img/portal-bajo-i.svg" alt="Portal Bajo i, Spanish home page" width="231" height="80"></a><span class="demo">Private demo · sample data · <a href="../" lang="es" hreflang="es">Español</a></span></header>
+<header>
+  <a class="mark" href="../" aria-label="Portal el bajo i, Spanish home page"><img src="../assets/img/portal-bajo-i.svg" alt="Portal el bajo i" width="231" height="80"></a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="../vinos/">Wine</a>
+    <a class="lang" href="../" lang="es" hreflang="es">Español</a>
+    <a class="res" href="../#reservar">Book</a>
+  </nav>
+</header>
 <main>
-  <h1>No menu. The market decides.</h1>
-  <p>Every day the kitchen cooks from what the market brings. You choose how many courses; the dishes are a surprise.</p>
-  <section aria-labelledby="h-book"><h2 id="h-book">Book</h2>
-    <p>Market menu in the dining room, Tuesday to Saturday evenings, 48 € (sample price). Vente X 20: five courses at the bar, Tuesday to Thursday at 13:30, 10 places a day.</p>
-    <p>Tell us about allergies or intolerances when you book. The floor team checks them with the kitchen before you arrive.</p>
-    <div class="acts"><a class="pill" href="../#reservar">Book a table</a></div>
-  </section>
-  <section aria-labelledby="h-wine"><h2 id="h-wine">Wine</h2>
-    <p>See the wine list, by the glass and by the bottle, with prices, before you sit down.</p>
-    <div class="acts"><a class="pill line" href="../vinos/">Open the wine list</a></div>
-  </section>
-  <section aria-labelledby="h-visit"><h2 id="h-visit">Visit</h2>
-    <p>C. Azorín 8, Ronda, 18004 Granada. <a href="https://www.google.com/maps/search/?api=1&amp;query=C.%20Azor%C3%ADn%208%2C%2018004%20Granada" rel="noopener" target="_blank">Map</a></p>
-    <p class="note">Opening hours and step-free access to be confirmed.</p>
-  </section>
+  <div class="intro">
+    <div>
+      <h1>Come down, lunch is ready.</h1>
+      <p class="lede">Ismael Delgado cooks from whatever the market brings that morning, in a ground-floor flat on Calle Azorín. There is no menu to read: you choose the company and how far to go, the kitchen chooses the dishes.</p>
+    </div>
+    <figure><img src="../assets/img/cara/mantel-76.webp" alt="A grey napkin with the b°_i logo on a vinyl record used as a charger plate" width="1400" height="1158"></figure>
+  </div>
+
+  <div class="sides">
+    <section class="side" aria-labelledby="h-a">
+      <h2 id="h-a"><b>Side A</b> · at the bar · lunch</h2>
+      <h3>Vente X 20</h3>
+      <p>Five courses from the market: aperitif, starter, fish, meat, dessert. The dishes change daily.</p>
+      <dl>
+        <div><dt>When</dt><dd>Tuesday to Thursday, 13:30</dd></div>
+        <div><dt>Seats</dt><dd>10 a day, at the bar</dd></div>
+        <div><dt>Price</dt><dd>20 € per person, drinks extra</dd></div>
+      </dl>
+      <a class="go" href="../#reservar">Book the bar</a>
+    </section>
+    <section class="side" aria-labelledby="h-b">
+      <h2 id="h-b"><b>Side B</b> · dining room · evenings</h2>
+      <h3>Market menu</h3>
+      <p>Choose how many courses you want; each one is a surprise until it reaches the table.</p>
+      <dl>
+        <div><dt>When</dt><dd>Tuesday to Saturday evenings</dd></div>
+        <div><dt>Price</dt><dd>48 € per person (sample price)</dd></div>
+        <div><dt>Allergies</dt><dd>Tell us when you book</dd></div>
+      </dl>
+      <a class="go" href="../#reservar">Book the dining room</a>
+    </section>
+  </div>
+
+  <div class="blocks">
+    <section class="blk" aria-labelledby="h-book">
+      <h2 id="h-book">Book</h2>
+      <p>Pick the menu, the day and the time in three steps. The floor team checks allergies and intolerances with the kitchen before you arrive.</p>
+      <a class="pill solid" href="../#reservar">Book a table</a>
+    </section>
+    <section class="blk" aria-labelledby="h-wine">
+      <h2 id="h-wine">Wine</h2>
+      <p>The full wine list, by the bottle and by the glass, with prices, before you sit down. The same list the table QR code opens.</p>
+      <a class="pill" href="../vinos/">Open the wine list</a>
+    </section>
+    <section class="blk" aria-labelledby="h-visit">
+      <h2 id="h-visit">Visit</h2>
+      <p>C. Azorín 8, Ronda, 18004 Granada. <a href="https://www.google.com/maps/search/?api=1&amp;query=C.%20Azor%C3%ADn%208%2C%2018004%20Granada" rel="noopener" target="_blank">Map</a></p>
+      <p class="note">Opening hours and step-free access to be confirmed.</p>
+    </section>
+  </div>
 </main>
+<footer class="foot"><span>Recommended, Guía Repsol 2026</span><span>Private demo · sample data · <a href="../" lang="es" hreflang="es">Español</a></span></footer>
 </body>
 </html>

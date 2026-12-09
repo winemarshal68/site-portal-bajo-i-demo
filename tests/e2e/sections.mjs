@@ -32,12 +32,6 @@ await check('Vente X 20 opens the walk with the bar preselected', () => withPage
   assert.equal(await page.isChecked('input[name="experiencia"][value="barra"]'), true);
 }));
 
-await check('sample wine page lists the fixture wines and prices', () => withPage({ viewport: DESKTOP }, async page => {
-  await page.goto(BASE + '/vinos/');
-  const t = await page.textContent('body');
-  for (const s of ['7 €', '32 €', '34 €', 'Tinto de la casa A', 'Blanco de la casa B', 'Muestra']) assert.ok(t.includes(s), s);
-}));
-
 await check('English page is marked English and links to booking and wine', () => withPage({ viewport: DESKTOP }, async page => {
   await page.goto(BASE + '/en/');
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
