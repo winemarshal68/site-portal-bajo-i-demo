@@ -45,4 +45,8 @@ await check('no sideways scroll at 320px on home, wine and English pages', () =>
     assert.ok(sw <= 320, `${path} scrollWidth ${sw}`);
   }
 }));
+await check('the shop section is called Tienda', () => withPage({ viewport: DESKTOP }, async page => {
+  await page.goto(BASE + '/');
+  assert.equal((await page.textContent('#h-tienda')).trim(), 'Tienda');
+}));
 done();
