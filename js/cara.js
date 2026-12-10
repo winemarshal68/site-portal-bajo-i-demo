@@ -124,5 +124,7 @@
   // The record plays through: each course gets its turn, then back to the top.
   setInterval(() => { if (playing && !drag && !document.hidden) cue(cur + 1); }, 9000);
   // Opening the booking walk lifts the needle: no music behind a form.
-  addEventListener('hashchange', () => { if (location.hash.startsWith('#reservar') && playing) toggle(); });
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#reservar') && playing) toggle(); });  // While the big wordmark is on screen the small one in the header steps aside.
+  const big = document.querySelector('#cara-a .drop');
+  if (big) new IntersectionObserver(([e]) => document.body.classList.toggle('big-mark', e.isIntersecting)).observe(big);
 })();
