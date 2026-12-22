@@ -280,6 +280,8 @@ html:not(.js) .res-photo img[data-for="portal"]{opacity:1}
 .reservar[data-stage="mesa"] .ticket{display:none}
 
 @media (max-width:1100px){.top-nav .opt{display:none}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Upright tablets: centre the wordmark in the space left of the track list, or its end prints over «Cara A». */
+@media (min-width:761px) and (max-width:960px){.drop{right:calc(min(310px,22vw) + 30px)}}
 @media (max-width:760px){
  :root{--S:76vw}
  body>header{padding:12px 18px}
